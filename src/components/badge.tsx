@@ -1,11 +1,12 @@
 import type { HTMLAttributes } from 'react'
 import { cn } from '../lib/cn'
 
-export type BadgeTone = 'neutral' | 'success' | 'warning' | 'danger' | 'info' | 'accent'
+export type BadgeTone = 'neutral' | 'inverted' | 'success' | 'warning' | 'danger' | 'info' | 'accent'
 export type BadgeSize = 'xs' | 'sm'
 
 const TONE_CLASSES: Record<BadgeTone, string> = {
   neutral: 'border-transparent bg-surface-raised text-ink-muted shadow-control',
+  inverted: 'border-transparent bg-primary-fg/18 text-primary-fg',
   success: 'border-success-edge bg-success-soft text-success-ink',
   warning: 'border-warning-edge bg-warning-soft text-warning-ink',
   danger: 'border-danger-edge bg-danger-soft text-danger-ink',

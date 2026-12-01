@@ -43,7 +43,7 @@ export function DialogContent({ className, ...props }: DialogContentProps) {
   return (
     <SdkDialogContent
       className={cn(
-        'fixed top-1/2 left-1/2 max-h-[85vh] w-[min(92vw,34rem)] -translate-x-1/2 -translate-y-1/2 overscroll-contain overflow-y-auto rounded-2xl border border-transparent bg-overlay p-6 text-ink shadow-overlay',
+        'fixed top-1/2 left-1/2 max-h-[85vh] w-[min(92vw,32rem)] -translate-x-1/2 -translate-y-1/2 overscroll-contain overflow-y-auto rounded-2xl border-0 bg-overlay p-5 text-ink shadow-overlay',
         className,
       )}
       {...props}
@@ -59,7 +59,7 @@ export interface DialogTitleProps
 export function DialogTitle({ className, ...props }: DialogTitleProps) {
   return (
     <SdkDialogTitle
-      className={cn('text-base font-medium tracking-[-0.015em] text-ink', className)}
+      className={cn('text-[15px] font-semibold tracking-[-0.015em] text-ink', className)}
       {...props}
     />
   )

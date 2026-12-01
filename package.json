@@ -20,37 +20,62 @@
       "types": "./dist/agent.d.ts",
       "default": "./dist/agent.js"
     },
+    "./icons": {
+      "types": "./dist/icons.d.ts",
+      "default": "./dist/icons.js"
+    },
     "./tokens.css": "./dist/styles/tokens.css"
   },
   "sideEffects": [
     "**/*.css"
   ],
   "scripts": {
-    "build": "rm -rf dist && bun build src/index.ts --outdir dist --target browser --format esm --packages external --banner \"'use client';\" && bun build src/agent.ts --outdir dist --target browser --format esm --packages external && tsc -p tsconfig.build.json && mkdir -p dist/styles && cp src/styles/tokens.css dist/styles/tokens.css",
+    "dev": "vite",
+    "build": "rm -rf dist && bun build src/index.ts --outdir dist --target browser --format esm --packages external --banner \"'use client';\" && bun build src/agent.ts --outdir dist --target browser --format esm --packages external && bun build src/icons.ts --outdir dist --target browser --format esm --packages external --banner \"'use client';\" && tsc -p tsconfig.build.json && mkdir -p dist/styles && cp src/styles/tokens.css dist/styles/tokens.css",
     "typecheck": "tsc --noEmit",
     "test": "bun test",
-    "prepublishOnly": "bun run typecheck && bun test && bun run build"
+    "check:quality": "bun scripts/check-quality.ts",
+    "prepublishOnly": "bun run typecheck && bun test && bun run check:quality && bun run build"
   },
   "dependencies": {
+    "@lexical/code": "0.53.0",
+    "@lexical/history": "0.53.0",
+    "@lexical/link": "0.53.0",
+    "@lexical/list": "0.53.0",
+    "@lexical/markdown": "0.53.0",
+    "@lexical/react": "0.53.0",
+    "@lexical/rich-text": "0.53.0",
+    "@lexical/selection": "0.53.0",
+    "@lexical/table": "0.53.0",
+    "@lexical/utils": "0.53.0",
     "@ui-sdk/core": "0.1.0-beta.17",
     "@ui-sdk/react": "0.1.0-beta.17",
-    "allo-font": "1.0.3"
+    "allo-font": "1.0.3",
+    "katex": "0.19.1",
+    "kubai-icons-react": "^0.17.0",
+    "lexical": "0.53.0",
+    "tailwind-merge": "3.7.1"
   },
   "peerDependencies": {
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
+    "@tailwindcss/vite": "4.3.5",
     "@testing-library/dom": "^10.4.0",
     "@testing-library/react": "^16.3.0",
     "@testing-library/user-event": "^14.6.1",
     "@types/bun": "^1.2.5",
     "@types/jsdom": "^21.1.7",
+    "@types/katex": "0.16.7",
     "@types/react": "^19.2.10",
     "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "6.3.0",
     "jsdom": "^26.1.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
-    "typescript": "^5.8.2"
+    "tailwindcss": "4.3.5",
+    "typescript": "^5.8.2",
+    "vite": "8.3.8"
   }
 }

@@ -1,8 +1,9 @@
 'use client'
 
 import { PopoverContent as SdkPopoverContent } from '@ui-sdk/react/popover'
-import { useCallback, useRef, useState, type ReactNode } from 'react'
+import { Fragment, useCallback, useRef, useState, type ReactNode } from 'react'
 import { cn } from '../lib/cn'
+import { Icon } from './icon'
 import { Popover, PopoverTitle, PopoverTrigger } from './popover'
 import { PopupBubble } from './popup-bubble'
 import { Separator } from './separator'
@@ -10,9 +11,30 @@ import { Separator } from './separator'
 export type AccountWorkspace = 'personal' | 'studio' | 'team'
 export type AccountMenuAction = 'profile' | 'preferences' | 'billing' | 'help' | 'signout'
 
+export interface AccountMenuItem {
+  id: string
+  label: string
+  description?: string | undefined
+  checked?: boolean | undefined
+  trailing?: ReactNode | undefined
+  tone?: 'default' | 'danger' | undefined
+  disabled?: boolean | undefined
+  closeOnSelect?: boolean | undefined
+  testId?: string | undefined
+  onSelect?: (() => void) | undefined
+}
+
+export interface AccountMenuSection {
+  id?: string | undefined
+  items: AccountMenuItem[]
+}
+
 export interface AccountMenuProps {
   initial?: string | undefined
+  trigger?: ReactNode | undefined
+  triggerTestId?: string | undefined
   userLabel?: string | undefined
+  sections?: AccountMenuSection[] | undefined
   workspace?: AccountWorkspace | undefined
   defaultWorkspace?: AccountWorkspace | undefined
   onWorkspaceChange?: ((workspace: AccountWorkspace) => void) | undefined
@@ -24,28 +46,20 @@ export interface AccountMenuProps {
   align?: 'start' | 'center' | 'end' | undefined
   disabled?: boolean | undefined
   className?: string | undefined
+  contentClassName?: string | undefined
 }
 
 function CheckIcon({ visible }: { visible: boolean }) {
   return (
-    <svg
-      width="14"
-      height="14"
-      viewBox="0 0 16 16"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
+    <Icon
+      name="checkmark"
+      size={14}
       data-checked={visible ? '' : undefined}
       className={cn(
-        'within-account-check ml-auto shrink-0 text-ink',
+        'within-account-check ml-auto text-ink',
         visible ? 'opacity-100 scale-100' : 'pointer-events-none opacity-0 scale-50',
       )}
-    >
-      <path d="M3.25 8.5 6.4 11.65 12.75 4.75" />
-    </svg>
+    />
   )
 }
 
@@ -77,10 +91,22 @@ function HoverGroup({
   const moveTo = useCallback((el: HTMLElement) => {
     const group = groupRef.current
     if (!group) return
-    const groupBox = group.getBoundingClientRect()
-    const itemBox = el.getBoundingClientRect()
-    const top = itemBox.top - groupBox.top
-    const height = itemBox.height
+    let top: number
+    let height: number
+    if (el.offsetHeight > 0) {
+      top = 0
+      let node: HTMLElement | null = el
+      while (node && node !== group) {
+        top += node.offsetTop
+        node = node.offsetParent as HTMLElement | null
+      }
+      height = el.offsetHeight
+    } else {
+      const groupBox = group.getBoundingClientRect()
+      const itemBox = el.getBoundingClientRect()
+      top = itemBox.top - groupBox.top
+      height = itemBox.height
+    }
     setRect((prev) => ({
       top,
       height,
@@ -131,7 +157,10 @@ const WORKSPACE_ITEMS: {
 
 export function AccountMenu({
   initial = 'J',
+  trigger,
+  triggerTestId,
   userLabel = 'Account menu',
+  sections,
   workspace: controlledWorkspace,
   defaultWorkspace = 'personal',
   onWorkspaceChange,
@@ -143,6 +172,7 @@ export function AccountMenu({
   align = 'end',
   disabled = false,
   className,
+  contentClassName,
 }: AccountMenuProps) {
   const [uncontrolledWorkspace, setUncontrolledWorkspace] =
     useState<AccountWorkspace>(defaultWorkspace)
@@ -166,19 +196,52 @@ export function AccountMenu({
     handleOpenChange(false)
   }
 
+  const resolvedSections: AccountMenuSection[] = sections ?? [
+    {
+      id: 'workspaces',
+      items: WORKSPACE_ITEMS.map((item) => ({
+        id: item.id,
+        label: item.label,
+        checked: workspace === item.id,
+        closeOnSelect: false,
+        onSelect: () => selectWorkspace(item.id),
+      })),
+    },
+    {
+      id: 'account',
+      items: [
+        { id: 'profile', label: 'Profile', onSelect: () => triggerAction('profile') },
+        { id: 'preferences', label: 'Preferences', onSelect: () => triggerAction('preferences') },
+      ],
+    },
+    {
+      id: 'session',
+      items: [
+        { id: 'billing', label: 'Billing', onSelect: () => triggerAction('billing') },
+        { id: 'help', label: 'Help', onSelect: () => triggerAction('help') },
+        { id: 'signout', label: 'Sign out', onSelect: () => triggerAction('signout') },
+      ],
+    },
+  ]
+
+  const visibleSections = resolvedSections.filter((section) => section.items.length > 0)
+
   return (
     <Popover open={isOpen} onOpenChange={handleOpenChange}>
       <PopoverTrigger
         disabled={disabled}
         aria-label={userLabel}
+        data-testid={triggerTestId}
         className={cn(
-          'group relative inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border border-transparent bg-surface p-[2.5px] shadow-control transition-[box-shadow,scale] duration-200 ease-(--within-ease) will-change-[scale] select-none hover:shadow-control-hover enabled:active:scale-(--within-press-scale) enabled:active:duration-75 motion-reduce:active:scale-100 data-open:shadow-[0_0_0_1.5px_var(--within-danger-solid),0_1px_2px_0_oklch(0_0_0/0.10)] data-disabled:cursor-not-allowed data-disabled:opacity-50',
+          'group relative inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border border-transparent bg-surface p-[2.5px] shadow-control transition-[box-shadow,scale] duration-200 ease-(--within-ease) will-change-[scale] select-none hover:shadow-control-hover enabled:active:scale-(--within-press-scale) enabled:active:duration-75 motion-reduce:active:scale-100 data-open:shadow-[0_0_0_1.5px_var(--within-ink),0_1px_2px_0_oklch(0_0_0/0.10)] data-disabled:cursor-not-allowed data-disabled:opacity-50',
           className,
         )}
       >
-        <span className="inline-flex h-full w-full items-center justify-center rounded-full bg-well text-xs font-semibold leading-none text-ink transition-colors duration-150 group-hover:bg-well-focus">
-          {initial}
-        </span>
+        {trigger ?? (
+          <span className="inline-flex h-full w-full items-center justify-center rounded-full bg-well text-xs font-semibold leading-none text-ink transition-colors duration-150 group-hover:bg-well-focus">
+            {initial}
+          </span>
+        )}
       </PopoverTrigger>
 
       <SdkPopoverContent
@@ -189,7 +252,10 @@ export function AccountMenu({
         alignOffset={align === 'center' ? 0 : -12}
         collisionPadding={12}
         arrowPadding={16}
-        className="isolate z-50 w-52 overflow-visible rounded-2xl border border-transparent bg-transparent p-0 text-ink"
+        className={cn(
+          'isolate z-50 w-52 overflow-visible rounded-2xl border border-transparent bg-transparent p-0 text-ink',
+          contentClassName,
+        )}
       >
         <PopupBubble tone="overlay" />
         <PopoverTitle className="sr-only">{userLabel}</PopoverTitle>
@@ -197,80 +263,49 @@ export function AccountMenu({
           <HoverGroup>
             {({ onItemEnter, onItemFocus }) => (
               <>
-                <div className="flex flex-col p-1">
-                  {WORKSPACE_ITEMS.map((item) => {
-                    const active = workspace === item.id
-                    return (
-                      <button
-                        key={item.id}
-                        type="button"
-                        aria-pressed={active}
-                        onPointerEnter={(e) => onItemEnter(e.currentTarget)}
-                        onFocus={(e) => onItemFocus(e.currentTarget)}
-                        onClick={() => selectWorkspace(item.id)}
-                        className="relative z-10 flex w-full cursor-pointer items-center gap-2.5 rounded-xl px-2.5 py-1.5 text-left text-[13px] font-normal tracking-[-0.01em] text-ink transition-transform duration-150 ease-out select-none active:scale-(--within-press-scale) motion-reduce:active:scale-100"
-                      >
-                        <span>{item.label}</span>
-                        <CheckIcon visible={active} />
-                      </button>
-                    )
-                  })}
-                </div>
-
-                <Separator className="relative z-0" />
-
-                <div className="flex flex-col p-1">
-                  <button
-                    type="button"
-                    onPointerEnter={(e) => onItemEnter(e.currentTarget)}
-                    onFocus={(e) => onItemFocus(e.currentTarget)}
-                    onClick={() => triggerAction('profile')}
-                    className="relative z-10 flex w-full cursor-pointer items-center rounded-xl px-2.5 py-1.5 text-left text-[13px] font-normal tracking-[-0.01em] text-ink transition-transform duration-150 ease-out select-none active:scale-(--within-press-scale) motion-reduce:active:scale-100"
-                  >
-                    Profile
-                  </button>
-                  <button
-                    type="button"
-                    onPointerEnter={(e) => onItemEnter(e.currentTarget)}
-                    onFocus={(e) => onItemFocus(e.currentTarget)}
-                    onClick={() => triggerAction('preferences')}
-                    className="relative z-10 flex w-full cursor-pointer items-center rounded-xl px-2.5 py-1.5 text-left text-[13px] font-normal tracking-[-0.01em] text-ink transition-transform duration-150 ease-out select-none active:scale-(--within-press-scale) motion-reduce:active:scale-100"
-                  >
-                    Preferences
-                  </button>
-                </div>
-
-                <Separator className="relative z-0" />
-
-                <div className="flex flex-col p-1">
-                  <button
-                    type="button"
-                    onPointerEnter={(e) => onItemEnter(e.currentTarget)}
-                    onFocus={(e) => onItemFocus(e.currentTarget)}
-                    onClick={() => triggerAction('billing')}
-                    className="relative z-10 flex w-full cursor-pointer items-center rounded-xl px-2.5 py-1.5 text-left text-[13px] font-normal tracking-[-0.01em] text-ink transition-transform duration-150 ease-out select-none active:scale-(--within-press-scale) motion-reduce:active:scale-100"
-                  >
-                    Billing
-                  </button>
-                  <button
-                    type="button"
-                    onPointerEnter={(e) => onItemEnter(e.currentTarget)}
-                    onFocus={(e) => onItemFocus(e.currentTarget)}
-                    onClick={() => triggerAction('help')}
-                    className="relative z-10 flex w-full cursor-pointer items-center rounded-xl px-2.5 py-1.5 text-left text-[13px] font-normal tracking-[-0.01em] text-ink transition-transform duration-150 ease-out select-none active:scale-(--within-press-scale) motion-reduce:active:scale-100"
-                  >
-                    Help
-                  </button>
-                  <button
-                    type="button"
-                    onPointerEnter={(e) => onItemEnter(e.currentTarget)}
-                    onFocus={(e) => onItemFocus(e.currentTarget)}
-                    onClick={() => triggerAction('signout')}
-                    className="relative z-10 flex w-full cursor-pointer items-center rounded-xl px-2.5 py-1.5 text-left text-[13px] font-normal tracking-[-0.01em] text-ink transition-transform duration-150 ease-out select-none active:scale-(--within-press-scale) motion-reduce:active:scale-100"
-                  >
-                    Sign out
-                  </button>
-                </div>
+                {visibleSections.map((section, sectionIndex) => (
+                  <Fragment key={section.id ?? sectionIndex}>
+                    {sectionIndex > 0 ? <Separator className="relative z-0" /> : null}
+                    <div className="flex flex-col p-1">
+                      {section.items.map((item) => (
+                        <button
+                          key={item.id}
+                          type="button"
+                          disabled={item.disabled}
+                          aria-pressed={item.checked !== undefined ? item.checked : undefined}
+                          data-testid={item.testId}
+                          onPointerEnter={(e) => {
+                            if (!item.disabled) onItemEnter(e.currentTarget)
+                          }}
+                          onFocus={(e) => {
+                            if (!item.disabled) onItemFocus(e.currentTarget)
+                          }}
+                          onClick={() => {
+                            item.onSelect?.()
+                            if (item.closeOnSelect !== false) handleOpenChange(false)
+                          }}
+                          className={cn(
+                            'relative z-10 flex w-full cursor-pointer items-center gap-2.5 rounded-xl px-2.5 py-1.5 text-left text-[13px] font-normal tracking-[-0.01em] text-ink transition-transform duration-150 ease-out select-none active:scale-(--within-press-scale) motion-reduce:active:scale-100 disabled:cursor-not-allowed disabled:opacity-40',
+                            item.tone === 'danger' && 'text-danger-ink',
+                          )}
+                        >
+                          {item.description ? (
+                            <span className="flex min-w-0 flex-1 flex-col">
+                              <span className="truncate">{item.label}</span>
+                              <span className="truncate text-[11px] leading-tight text-ink-muted">
+                                {item.description}
+                              </span>
+                            </span>
+                          ) : (
+                            <span>{item.label}</span>
+                          )}
+                          {item.trailing}
+                          {item.checked !== undefined ? <CheckIcon visible={item.checked} /> : null}
+                        </button>
+                      ))}
+                    </div>
+                  </Fragment>
+                ))}
               </>
             )}
           </HoverGroup>

@@ -11,6 +11,7 @@ import {
 } from '@ui-sdk/react/select'
 import type { ComponentProps, ReactNode } from 'react'
 import { cn } from '../lib/cn'
+import { HighlightPill } from '../lib/highlight-pill'
 
 export { SdkSelect as Select, SdkSelectValue as SelectValue }
 
@@ -67,15 +68,29 @@ export interface SelectContentProps
   className?: string | undefined
 }
 
-export function SelectContent({ className, ...props }: SelectContentProps) {
+export function SelectContent({ className, children, ...props }: SelectContentProps) {
   return (
     <SdkSelectContent
       className={cn(
-        'z-50 max-h-72 min-w-(--anchor-width) overscroll-contain overflow-y-auto rounded-lg border border-transparent bg-overlay p-1 text-[13px] text-ink shadow-overlay',
+        'isolate z-50 max-h-72 min-w-(--anchor-width) overscroll-contain overflow-y-auto rounded-lg border border-transparent bg-overlay p-1 text-[13px] text-ink shadow-overlay',
         className,
       )}
       {...props}
-    />
+    >
+      {typeof children === 'function' ? (
+        (state) => (
+          <>
+            <HighlightPill className="rounded-md" />
+            {children(state)}
+          </>
+        )
+      ) : (
+        <>
+          <HighlightPill className="rounded-md" />
+          {children}
+        </>
+      )}
+    </SdkSelectContent>
   )
 }
 
@@ -89,7 +104,7 @@ export function SelectItem({ className, children, ...props }: SelectItemProps) {
   return (
     <SdkSelectItem
       className={cn(
-        'group flex cursor-pointer items-center justify-between gap-2 rounded-md px-2.5 py-1.5 text-ink-muted outline-none transition-colors duration-100 select-none data-highlighted:bg-well data-highlighted:text-ink data-selected:font-medium data-selected:text-ink data-disabled:cursor-not-allowed data-disabled:opacity-40',
+        'group flex cursor-pointer items-center justify-between gap-2 rounded-md px-2.5 py-1.5 text-ink-muted outline-none transition-colors duration-100 select-none data-highlighted:text-ink data-selected:font-medium data-selected:text-ink data-disabled:cursor-not-allowed data-disabled:opacity-40',
         className,
       )}
       {...props}

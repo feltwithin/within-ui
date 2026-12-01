@@ -1,5 +1,5 @@
 import { createTabsController, Tabs as SdkTabs, TabsIndicator as SdkTabsIndicator, TabsList as SdkTabsList, TabsPanel as SdkTabsPanel, TabsTab as SdkTabsTab } from '@ui-sdk/react/tabs';
-import type { ComponentProps, ReactNode } from 'react';
+import { type ComponentProps, type ReactNode } from 'react';
 export { createTabsController };
 export interface TabsProps extends Omit<ComponentProps<typeof SdkTabs>, 'className'> {
     className?: string | undefined;
@@ -9,7 +9,7 @@ export interface TabsListProps extends Omit<ComponentProps<typeof SdkTabsList>, 
     className?: string | undefined;
     children?: ReactNode | undefined;
 }
-export declare function TabsList({ className, children, ...props }: TabsListProps): import("react").JSX.Element;
+export declare function TabsList({ className, children, ref: forwardedRef, onPointerOver, onPointerLeave, onFocus, onBlur, ...props }: TabsListProps): import("react").JSX.Element;
 export interface TabsIndicatorProps extends Omit<ComponentProps<typeof SdkTabsIndicator>, 'className'> {
     className?: string | undefined;
 }

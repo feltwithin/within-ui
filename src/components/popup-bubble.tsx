@@ -53,8 +53,8 @@ export function PopupBubble({
     if (!svg || !path || !parent) return
 
     const sync = () => {
-      const width = parent.offsetWidth
-      const height = parent.offsetHeight
+      const width = parent.clientWidth || parent.offsetWidth
+      const height = parent.clientHeight || parent.offsetHeight
       if (width === 0 || height === 0) return
 
       const side = parseSide(parent.getAttribute('data-side'))

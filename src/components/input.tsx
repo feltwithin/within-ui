@@ -8,6 +8,7 @@ import {
 } from '@ui-sdk/react/input'
 import type { ComponentProps, ReactNode } from 'react'
 import { cn } from '../lib/cn'
+import { Icon } from './icon'
 import { Kbd } from './kbd'
 
 export { createInputController }
@@ -57,16 +58,7 @@ export function InputClear({ className, children, ...props }: InputClearProps) {
       )}
       {...props}
     >
-      {children ?? (
-        <svg viewBox="0 0 16 16" fill="none" className="h-3.5 w-3.5" aria-hidden="true">
-          <path
-            d="M4.5 4.5l7 7m0-7l-7 7"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-          />
-        </svg>
-      )}
+      {children ?? <Icon name="close" size={14} />}
     </SdkInputClear>
   )
 }

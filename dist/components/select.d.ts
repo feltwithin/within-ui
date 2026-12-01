@@ -13,7 +13,7 @@ export declare function SelectTrigger({ className, children, ...props }: SelectT
 export interface SelectContentProps extends Omit<ComponentProps<typeof SdkSelectContent>, 'className'> {
     className?: string | undefined;
 }
-export declare function SelectContent({ className, ...props }: SelectContentProps): import("react").JSX.Element;
+export declare function SelectContent({ className, children, ...props }: SelectContentProps): import("react").JSX.Element;
 export interface SelectItemProps extends Omit<ComponentProps<typeof SdkSelectItem>, 'className' | 'children'> {
     className?: string | undefined;
     children?: ReactNode | undefined;

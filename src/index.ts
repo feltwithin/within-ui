@@ -1,9 +1,41 @@
 export {
   AccountMenu,
   type AccountMenuAction,
+  type AccountMenuItem,
   type AccountMenuProps,
+  type AccountMenuSection,
   type AccountWorkspace,
 } from './components/account-menu'
+export {
+  AlertDialog,
+  AlertDialogBackdrop,
+  AlertDialogClose,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogShortcut,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+  confirm,
+  ConfirmDialog,
+  createAlertDialogController,
+  createConfirm,
+  type AlertDialogBackdropProps,
+  type AlertDialogContentProps,
+  type AlertDialogDescriptionProps,
+  type AlertDialogTitleProps,
+  type ConfirmDialogProps,
+} from './components/alert-dialog'
+export {
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
+  avatarInitials,
+  avatarToneClass,
+  type AvatarFallbackProps,
+  type AvatarImageProps,
+  type AvatarProps,
+  type AvatarSize,
+} from './components/avatar'
 export { Badge, type BadgeProps, type BadgeSize, type BadgeTone } from './components/badge'
 export {
   WITHIN_MARK_PATH,
@@ -19,6 +51,22 @@ export {
   type WithinMarkProps,
   type WithinWordmarkProps,
 } from './components/brand'
+export {
+  Breadcrumb,
+  BreadcrumbEllipsis,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+  type BreadcrumbEllipsisProps,
+  type BreadcrumbItemProps,
+  type BreadcrumbLinkProps,
+  type BreadcrumbListProps,
+  type BreadcrumbPageProps,
+  type BreadcrumbProps,
+  type BreadcrumbSeparatorProps,
+} from './components/breadcrumb'
 export { Button, type ButtonProps, type ButtonSize, type ButtonVariant } from './components/button'
 export {
   Alert,
@@ -29,6 +77,26 @@ export {
   type CardProps,
   type EmptyStateProps,
 } from './components/card'
+export {
+  CardStack,
+  LayeredCard,
+  type CardStackDirection,
+  type CardStackItemMeta,
+  type CardStackProps,
+  type LayeredCardProps,
+} from './components/card-stack'
+export {
+  Checkbox,
+  CheckboxGroup,
+  CheckboxIndicator,
+  CheckboxRow,
+  createCheckboxController,
+  createCheckboxGroupController,
+  type CheckboxGroupProps,
+  type CheckboxIndicatorProps,
+  type CheckboxProps,
+  type CheckboxRowProps,
+} from './components/checkbox'
 export {
   Collapsible,
   CollapsiblePanel,
@@ -53,6 +121,69 @@ export {
   type DialogTitleProps,
 } from './components/dialog'
 export {
+  Field,
+  FieldControl,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+  FieldLegend,
+  FieldSet,
+  FormRow,
+  Label,
+  useFieldControl,
+  type FieldDescriptionProps,
+  type FieldErrorProps,
+  type FieldGroupProps,
+  type FieldLabelProps,
+  type FieldLegendProps,
+  type FieldProps,
+  type FieldSetProps,
+  type FormRowProps,
+  type LabelProps,
+} from './components/field'
+export {
+  createFileInputController,
+  FileDropzone,
+  FileInput,
+  FileUpload,
+  FileUploadItem,
+  FileUploadItemRemove,
+  FileUploadList,
+  FileUploadTrigger,
+  formatFileSize,
+  type FileDropzoneProps,
+  type FileInputProps,
+  type FileUploadItemProps,
+  type FileUploadItemRemoveProps,
+  type FileUploadListProps,
+  type FileUploadProps,
+  type FileUploadTriggerProps,
+} from './components/file-upload'
+export {
+  FloatingPreview,
+  placeFloating,
+  stepSpring,
+  type FloatingAnchor,
+  type FloatingPreviewProps,
+  type FloatingSide,
+  type Spring,
+} from './components/floating-preview'
+export {
+  Icon,
+  ICON_NAMES,
+  type IconName,
+  type IconProps,
+  type KubaiIconComponent,
+  type KubaiIconProps,
+} from './components/icon'
+export {
+  IconButton,
+  type IconButtonProps,
+  type IconButtonShape,
+  type IconButtonSize,
+} from './components/icon-button'
+export {
   createInputController,
   Input,
   InputClear,
@@ -63,7 +194,40 @@ export {
   type InputProps,
   type SearchInputProps,
 } from './components/input'
-export { Kbd, type KbdProps } from './components/kbd'
+export { Kbd, type KbdProps, type KbdTone } from './components/kbd'
+export {
+  createMenuController,
+  DropdownMenu,
+  Menu,
+  MenuCheckboxItem,
+  MenuContent,
+  MenuContextTrigger,
+  MenuGroup,
+  MenuGroupLabel,
+  MenuItem,
+  MenuItemIcon,
+  MenuItemIndicator,
+  MenuRadioGroup,
+  MenuRadioItem,
+  MenuSeparator,
+  MenuShortcut,
+  MenuSub,
+  MenuSubContent,
+  MenuSubTrigger,
+  MenuTrigger,
+  type MenuCheckboxItemProps,
+  type MenuContentProps,
+  type MenuGroupLabelProps,
+  type MenuItemIconProps,
+  type MenuItemIndicatorProps,
+  type MenuItemProps,
+  type MenuRadioGroupProps,
+  type MenuRadioItemProps,
+  type MenuSeparatorProps,
+  type MenuShortcutProps,
+  type MenuSubContentProps,
+  type MenuSubTriggerProps,
+} from './components/menu'
 export {
   Popover,
   PopoverArrow,
@@ -77,6 +241,41 @@ export {
   type PopoverDescriptionProps,
   type PopoverTitleProps,
 } from './components/popover'
+export {
+  Progress,
+  ProgressBar,
+  ProgressIndicator,
+  ProgressLabel,
+  ProgressRing,
+  ProgressTrack,
+  ProgressValue,
+  StackedProgressBar,
+  type ProgressBarProps,
+  type ProgressIndicatorProps,
+  type ProgressLabelProps,
+  type ProgressProps,
+  type ProgressRingProps,
+  type ProgressSegment,
+  type ProgressSize,
+  type ProgressTone,
+  type ProgressTrackProps,
+  type ProgressValueProps,
+  type StackedProgressBarProps,
+} from './components/progress'
+export {
+  createResizableController,
+  Resizable,
+  ResizableHandle,
+  ResizablePanel,
+  ResizableSidebar,
+  SplitPane,
+  SplitPaneHandle,
+  SplitPanePanel,
+  type ResizableSidebarProps,
+  type SplitPaneHandleProps,
+  type SplitPanePanelProps,
+  type SplitPaneProps,
+} from './components/resizable'
 export {
   createSegmentedControlController,
   SegmentedControl,
@@ -100,6 +299,26 @@ export {
   type SelectTriggerProps,
 } from './components/select'
 export { Separator, type SeparatorProps } from './components/separator'
+export {
+  SettingsSidebar,
+  SettingsSidebarGroup,
+  SettingsSidebarItem,
+  SettingsSidebarNav,
+  SettingsSidebarPanel,
+  type SettingsSidebarGroupProps,
+  type SettingsSidebarItemProps,
+  type SettingsSidebarNavProps,
+  type SettingsSidebarProps,
+} from './components/settings-sidebar'
+export {
+  reorderTreeItems,
+  SortableTree,
+  type SortableTreeItemData,
+  type SortableTreeProps,
+  type SortableTreeRenderMeta,
+  type TreeDropPosition,
+  type TreeMoveEvent,
+} from './components/sortable-tree'
 export { Switch, SwitchThumb, type SwitchProps, type SwitchThumbProps } from './components/switch'
 export {
   createTabsController,
@@ -114,6 +333,37 @@ export {
   type TabsProps,
   type TabsTabProps,
 } from './components/tabs'
+export { Textarea, type TextareaProps, type TextareaVariant } from './components/textarea'
+export {
+  RichEditor,
+  type RichEditorFormat,
+  type RichEditorHandle,
+  type RichEditorProps,
+  type RichEditorVariant,
+} from './components/rich-editor/rich-editor'
+export {
+  type RichEditorHighlight,
+  type RichEditorHighlightTone,
+} from './components/rich-editor/highlights-plugin'
+export {
+  $createMathNode,
+  $isMathNode,
+  createMathTransformers,
+  DEFAULT_MATH_DELIMITERS,
+  MathNode,
+  renderTex,
+  renderTexToMathML,
+  type MathDelimiters,
+  type SerializedMathNode,
+  type TexRenderResult,
+} from './components/rich-editor/math-node'
+export {
+  createWithinMarkdownTransformers,
+  exportWithinMarkdown,
+  importWithinMarkdown,
+  TABLE_TRANSFORMER,
+  WITHIN_MARKDOWN_TRANSFORMERS,
+} from './components/rich-editor/transformers'
 export {
   applyWithinTheme,
   applyWithinThemePreference,
@@ -126,12 +376,48 @@ export {
   type WithinThemePreference,
 } from './components/theme'
 export {
+  createToaster,
+  StatusBanner,
+  toast,
+  Toast,
+  ToastAction,
+  ToastClose,
+  ToastDescription,
+  ToastRegion,
+  ToastTitle,
+  type StatusBannerProps,
+  type StatusBannerTone,
+  type ToastActionProps,
+  type ToastCloseProps,
+  type ToastDescriptionProps,
+  type ToastProps,
+  type ToastRegionProps,
+  type ToastTitleProps,
+} from './components/toast'
+export {
   Toggle,
   ToggleGroup,
   ToggleIcon,
   type ToggleGroupProps,
   type ToggleProps,
 } from './components/toggle'
+export {
+  createToolbarController,
+  FormattingBar,
+  Toolbar,
+  ToolbarButton,
+  ToolbarGroup,
+  ToolbarInput,
+  ToolbarLink,
+  ToolbarSeparator,
+  type FormattingBarProps,
+  type ToolbarButtonProps,
+  type ToolbarGroupProps,
+  type ToolbarInputProps,
+  type ToolbarLinkProps,
+  type ToolbarProps,
+  type ToolbarSeparatorProps,
+} from './components/toolbar'
 export {
   createTooltipController,
   Tooltip,
@@ -147,4 +433,24 @@ export {
   type TooltipGroupTriggerProps,
   type TooltipShortcutProps,
 } from './components/tooltip'
+export { Chip, type ChipProps } from './components/chip'
+export { CopyButton, type CopyButtonProps } from './components/copy-button'
+export { EditableList, type EditableListProps } from './components/editable-list'
+export { Modal, type ModalProps, type ModalSize } from './components/modal'
+export {
+  AnimatedModalOutlet,
+  TransitionStage,
+  useModalOpen,
+  type AnimatedModalOutletProps,
+  type TransitionStageProps,
+} from './components/motion'
+export {
+  SettingRow,
+  SettingSection,
+  type SettingRowProps,
+  type SettingSectionProps,
+} from './components/setting-row'
+export { StatCard, type StatCardProps } from './components/stat-card'
+export { TopBar, type TopBarProps } from './components/top-bar'
+export { caretRect, type CaretRect } from './lib/caret-rect'
 export { cn } from './lib/cn'
